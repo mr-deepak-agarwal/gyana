@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gyana - The Right Path of Learning | Coaching Institute</title>
+  <meta name="description" content="Gyana Coaching Institute - NEP 2020 based BA, BSc, BCom, BCA courses in Jaipur">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80', 500: '#10b981', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Manrope', sans-serif; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); }
+    html { scroll-behavior: smooth; }
+    .font-mono { font-family: 'Space Mono', monospace; }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    
+    .delay-100 { animation-delay: 0.1s; opacity: 0; }
+    .delay-200 { animation-delay: 0.2s; opacity: 0; }
+    .delay-300 { animation-delay: 0.3s; opacity: 0; }
+    .delay-400 { animation-delay: 0.4s; opacity: 0; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #059669, #10b981); border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-white text-gray-800">
+  <div id="app"></div>
+
+  <script type="module">
+    import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+
+    createApp({
+      data() {
+        return {
+          scrollY: 0,
+          mobileMenuOpen: false,
+          showForm: false,
+          formSubmitted: false,
+          formData: {
+            name: '',
+            email: '',
+            mobile: '',
+            currentCourse: '',
+            collegeName: '',
+            class: ''
+          },
+          courses: [
+            { 
+              title: "BA (Bachelor of Arts)", 
+              features: [
+                "Interdisciplinary education with extensive subject choices",
+                "Development of critical and creative thinking",
+                "Training in communication, leadership and life skills",
+                "Understanding of social and global issues"
+              ]
+            },
+            { 
+              title: "BSc (Bachelor of Science)", 
+              features: [
+                "Emphasis on scientific thinking and research skills",
+                "Practical-based learning approach",
+                "Data analysis, technical skills and problem-solving abilities",
+                "Multi-disciplinary subject options"
+              ]
+            },
+            { 
+              title: "BCom (Bachelor of Commerce)", 
+              features: [
+                "Strong foundation in business, accounting and finance",
+                "Entrepreneurship and startup skills",
+                "Training aligned with corporate sector requirements",
+                "National and global business perspectives"
+              ]
+            },
+            { 
+              title: "BCA (Bachelor of Computer Applications)", 
+              features: [
+                "Expertise in software development, programming and databases",
+                "Industry-based projects and practicals",
+                "Digital skills and IT sector career preparation",
+                "Development of technical problem-solving abilities"
+              ]
+            }
+          ],
+          whyChoose: [
+            "Experienced and Expert Faculty",
+            "NEP 2020 Based Curriculum",
+            "Personal Guidance",
+            "Mock Tests & Career Orientation",
+            "Low Fees - High Quality",
+            "Special Batches for All Streams",
+            "Safe and Peaceful Learning Environment",
+            "Certified Career Counselor Guidance"
+          ],
+          nepFeatures: [
+            "Multi-Disciplinary Learning",
+            "Credit Transfer (ABC System)",
+            "Skill-Based Education",
+            "Learning Outcome Based Assessment",
+            "Focus on 21st Century Skills",
+            "Culture of Life-Long Learning"
+          ],
+          careerServices: [
+            "Career Planning",
+            "Complete Roadmap from Course to Career",
+            "Career Counseling and Goal Setting",
+            "Strategies for Success in Competitive Exams"
+          ]
+        };
+      },
+      mounted() {
+        window.addEventListener('scroll', () => {
+          this.scrollY = window.scrollY;
+        });
+        lucide.createIcons();
+      },
+      methods: {
+        async handleSubmit() {
+          const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLScZdFShQ_mvEVx7HOPNTYrxFIdL8zPDnYD5t52odj7KwzcoZg/formResponse';
+          
+          const formBody = new URLSearchParams({
+            'entry.1293525062': this.formData.name,
+            'entry.406357918': this.formData.email,
+            'entry.551067289': this.formData.mobile,
+            'entry.1896454958': this.formData.currentCourse,
+            'entry.1588021559': this.formData.class,
+            'entry.1474993808': this.formData.collegeName
+          });
+
+          try {
+            await fetch(formUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              body: formBody
+            });
+            
+            this.formSubmitted = true;
+            this.formData = { name: '', email: '', mobile: '', currentCourse: '', collegeName: '', class: '' };
+            
+            setTimeout(() => {
+              this.formSubmitted = false;
+              this.showForm = false;
+            }, 3000);
+          } catch (error) {
+            console.error('Error:', error);
+          }
+        }
+      },
+      template: `
+        <div>
+          <!-- Navigation -->
+          <nav :class="['fixed w-full z-50 transition-all duration-300', scrollY > 50 ? 'bg-white shadow-md' : 'bg-white/95']">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                  <div class="w-12 h-12 bg-gradient-to-br from-emerald-600 to-green-600 rounded-lg flex items-center justify-center">
+                    <i data-lucide="graduation-cap" class="text-white w-7 h-7"></i>
+                  </div>
+                  <div>
+                    <div class="text-2xl font-bold text-emerald-600">Gyana</div>
+                    <div class="text-xs text-gray-600">The Right Path of Learning</div>
+                  </div>
+                </div>
+
+                <div class="hidden md:flex space-x-8 text-gray-700">
+                  <a v-for="item in ['Home', 'Courses', 'Features', 'Contact']" :key="item" :href="'#' + item" class="hover:text-emerald-600 transition-colors duration-300 font-medium">{{ item }}</a>
+                </div>
+
+                <button @click="showForm = true" class="hidden md:block bg-emerald-600 text-white px-6 py-2 rounded-lg hover:bg-emerald-700 transition-all duration-300">
+                  Contact Now
+                </button>
+
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-gray-700">
+                  <i :data-lucide="mobileMenuOpen ? 'x' : 'menu'"></i>
+                </button>
+              </div>
+            </div>
+
+            <div v-if="mobileMenuOpen" class="md:hidden bg-white border-t">
+              <div class="px-6 py-4 space-y-4">
+                <a v-for="item in ['Home', 'Courses', 'Features', 'Contact']" :key="item" :href="'#' + item" class="block hover:text-emerald-600 font-medium" @click="mobileMenuOpen = false">{{ item }}</a>
+                <button @click="showForm = true; mobileMenuOpen = false" class="w-full bg-emerald-600 text-white px-6 py-2 rounded-lg">Contact Now</button>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Hero Section -->
+          <section id="Home" class="pt-28 pb-16 px-6 bg-gradient-to-br from-emerald-50 via-green-50 to-purple-50">
+            <div class="max-w-7xl mx-auto">
+              <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                  <div class="inline-block mb-4 px-4 py-2 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold">NEP 2020 Certified</div>
+                  <h1 class="text-4xl md:text-5xl font-bold mb-4 text-gray-900 leading-tight">Welcome to Gyana Coaching Institute</h1>
+                  <p class="text-xl text-emerald-600 font-semibold mb-6">Right Education - Right Path - Successful Future</p>
+                  <p class="text-lg text-gray-700 mb-8 leading-relaxed">A new dimension to education, new wings to students. At Gyana, we provide quality, modern and result-oriented education to students.</p>
+                  <div class="flex flex-col sm:flex-row gap-4">
+                    <button @click="showForm = true" class="bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-emerald-700 transition-all duration-300">Get Admission Today</button>
+                    <button @click="showForm = true" class="px-8 py-3 rounded-lg font-semibold border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 transition-all duration-300">Learn More</button>
+                  </div>
+                </div>
+
+                <div class="relative">
+                  <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-emerald-200">
+                    <div class="text-center mb-6">
+                      <div class="inline-block w-24 h-24 bg-gradient-to-br from-emerald-600 to-green-600 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="graduation-cap" class="text-white w-12 h-12"></i>
+                      </div>
+                      <h3 class="text-2xl font-bold text-gray-900 mb-2">Our Courses</h3>
+                    </div>
+                    <div class="space-y-3">
+                      <div v-for="course in ['BA', 'BSc', 'BCom', 'BCA']" :key="course" class="flex items-center space-x-3 p-3 bg-emerald-50 rounded-lg">
+                        <i data-lucide="check-circle" class="text-emerald-600 w-5 h-5"></i>
+                        <span class="font-semibold text-gray-800">{{ course }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Why Choose Section -->
+          <section class="py-16 px-6 bg-white">
+            <div class="max-w-7xl mx-auto">
+              <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Why Choose Gyana?</h2>
+                <p class="text-lg text-gray-600">A Blend of Quality, Experience and Results</p>
+              </div>
+              <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div v-for="(feature, i) in whyChoose" :key="i" class="flex items-start space-x-3 p-6 bg-emerald-50 rounded-xl hover:shadow-lg transition-shadow duration-300 border border-emerald-100">
+                  <i data-lucide="check-circle" class="text-emerald-600 w-6 h-6 flex-shrink-0 mt-1"></i>
+                  <span class="text-gray-800 font-medium">{{ feature }}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Career Services Section -->
+          <section class="py-16 px-6 bg-gradient-to-br from-emerald-50 via-green-50 to-purple-50">
+            <div class="max-w-7xl mx-auto">
+              <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 border-2 border-emerald-200">
+                <div class="text-center mb-8">
+                  <i data-lucide="target" class="inline-block text-emerald-600 w-12 h-12 mb-4"></i>
+                  <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Career Guidance Services</h2>
+                  <p class="text-lg text-gray-600">Every student receives personalized career counseling</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <div v-for="(service, i) in careerServices" :key="i" class="bg-emerald-50 rounded-xl p-6 border-2 border-emerald-100 hover:shadow-lg transition-all duration-300">
+                    <div class="w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-xl mb-4">{{ i + 1 }}</div>
+                    <p class="text-gray-800 font-medium">{{ service }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Courses Section -->
+          <section id="Courses" class="py-16 px-6 bg-white">
+            <div class="max-w-7xl mx-auto">
+              <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Our UG Courses as per NEP 2020</h2>
+                <p class="text-lg text-gray-600">Modern curriculum for holistic development</p>
+              </div>
+              <div class="grid md:grid-cols-2 gap-8">
+                <div v-for="(course, i) in courses" :key="i" class="bg-white rounded-xl shadow-lg p-8 border-2 border-emerald-100 hover:border-emerald-300 transition-all duration-300 hover:shadow-xl">
+                  <h3 class="text-2xl font-bold mb-6 text-emerald-600">{{ course.title }}</h3>
+                  <div class="space-y-3">
+                    <div v-for="(feature, j) in course.features" :key="j" class="flex items-start space-x-3">
+                      <div class="w-1.5 h-1.5 bg-emerald-600 rounded-full mt-2 flex-shrink-0"></div>
+                      <span class="text-gray-700 leading-relaxed">{{ feature }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- NEP Features -->
+          <section id="Features" class="py-16 px-6 bg-gradient-to-br from-emerald-50 via-green-50 to-purple-50">
+            <div class="max-w-7xl mx-auto">
+              <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Key Elements of NEP 2020</h2>
+                <p class="text-lg text-gray-600">Education aligned with National Education Policy</p>
+              </div>
+              <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div v-for="(feature, i) in nepFeatures" :key="i" class="bg-white rounded-xl shadow-md p-6 border-2 border-emerald-100 hover:shadow-lg transition-all duration-300">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">{{ i + 1 }}</div>
+                    <span class="text-gray-800 font-semibold">{{ feature }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Mission Section -->
+          <section class="py-16 px-6 bg-white">
+            <div class="max-w-5xl mx-auto text-center">
+              <h2 class="text-3xl md:text-4xl font-bold mb-6 text-gray-900">Gyana: Empowering Students, Directing the Future</h2>
+              <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                Gyana's purpose is not just to teach, but to guide towards the <span class="font-bold text-emerald-600">right career</span> through <span class="font-bold text-emerald-600">right guidance</span>.
+              </p>
+
+              <div class="bg-emerald-50 rounded-xl p-8 border-2 border-emerald-200">
+                <h3 class="text-xl font-bold mb-6 text-gray-900">Here You Will Get:</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div v-for="item in ['Quality Coaching', 'Certified Career Counseling', 'Competitive Exam Preparation', 'Personal Mentorship', 'NEP 2020 Based Modern Education']" :key="item" class="flex items-center space-x-3 justify-center md:justify-start">
+                    <i data-lucide="check-circle" class="text-emerald-600 w-5 h-5"></i>
+                    <span class="text-gray-800 font-medium">{{ item }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contact Section -->
+          <section id="Contact" class="py-16 px-6 bg-gradient-to-br from-emerald-600 via-green-600 to-purple-600 text-white">
+            <div class="max-w-7xl mx-auto">
+              <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Contact Us</h2>
+                <p class="text-lg text-emerald-100">We are ready to help you</p>
+              </div>
+              <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center hover:bg-white/20 transition-all duration-300">
+                  <i data-lucide="map-pin" class="mx-auto mb-4 w-10 h-10"></i>
+                  <h3 class="font-bold text-lg mb-2">Address</h3>
+                  <p class="text-emerald-100">Nangal Road, Laxmi Nagar, Jhotwara, Near Nangal Puliya, Jaipur</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center hover:bg-white/20 transition-all duration-300">
+                  <i data-lucide="phone" class="mx-auto mb-4 w-10 h-10"></i>
+                  <h3 class="font-bold text-lg mb-2">Phone</h3>
+                  <p class="text-emerald-100">9950563489<br>7727963489</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center hover:bg-white/20 transition-all duration-300">
+                  <i data-lucide="mail" class="mx-auto mb-4 w-10 h-10"></i>
+                  <h3 class="font-bold text-lg mb-2">Email</h3>
+                  <p class="text-emerald-100">gyanaeduhub@gmail.com<br>www.gyanaeduhub.com</p>
+                </div>
+              </div>
+              <div class="text-center mt-12">
+                <button @click="showForm = true" class="bg-white text-emerald-600 px-10 py-4 rounded-lg font-bold text-lg hover:shadow-xl transition-all duration-300">Contact Today</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Form Modal -->
+          <div v-if="showForm" @click="showForm = false" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div @click.stop class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+              <div class="bg-gradient-to-r from-emerald-600 via-green-600 to-purple-600 text-white p-6 rounded-t-2xl">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-2xl font-bold mb-2">Admission Form</h3>
+                    <p class="text-emerald-100">Fill in your information</p>
+                  </div>
+                  <button @click="showForm = false" class="text-white hover:bg-white/20 p-2 rounded-lg transition-all">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="p-8">
+                <div v-if="formSubmitted" class="text-center py-12">
+                  <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check-circle" class="text-green-600 w-10 h-10"></i>
+                  </div>
+                  <h4 class="text-2xl font-bold text-gray-900 mb-2">Thank You!</h4>
+                  <p class="text-gray-600">Your form has been submitted successfully. We will contact you soon.</p>
+                </div>
+                <form v-else @submit.prevent="handleSubmit" class="space-y-6">
+                  <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Full Name *</label>
+                    <input v-model="formData.name" type="text" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none" placeholder="Enter your name">
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Email *</label>
+                    <input v-model="formData.email" type="email" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none" placeholder="example@email.com">
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Mobile Number *</label>
+                    <input v-model="formData.mobile" type="tel" required pattern="[0-9]{10}" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none" placeholder="10-digit mobile number">
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Current Course *</label>
+                    <select v-model="formData.currentCourse" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none">
+                      <option value="">Select Course</option>
+                      <option value="B.Sc">B.Sc</option>
+                      <option value="B.A">B.A</option>
+                      <option value="B.Com">B.Com</option>
+                      <option value="B.C.A">B.C.A</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Class/Year *</label>
+                    <select v-model="formData.class" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none">
+                      <option value="">Select Class</option>
+                      <option value="1st year">1st year</option>
+                      <option value="2nd year">2nd year</option>
+                      <option value="3rd year">3rd year</option>
+                      <option value="4th year">4th year</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-semibold mb-2">Full Address</label>
+                    <input v-model="formData.collegeName" type="text" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-emerald-500 focus:outline-none" placeholder="Enter your complete address">
+                  </div>
+                  <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 via-green-600 to-purple-600 text-white py-4 rounded-lg font-bold text-lg hover:shadow-xl transition-all">Submit Form</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <footer class="py-6 px-6 bg-gray-900 text-gray-400 text-center">
+            <p>&copy; 2026 Gyana Coaching Institute. All rights reserved.</p>
+          </footer>
+        </div>
+        `
+      }).mount('#app');
+
+    // Initialize Lucide icons after mount
+setTimeout(() => lucide.createIcons(), 100);
+</script>
+</body>
+</html>
